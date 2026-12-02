@@ -11,5 +11,19 @@ const LABEL =
 
 const outPath = "/output/entry.txt";
 
+// Gate: the label must be 1-180 characters and at most 25 words on
+// a single line, matching the competition rules, so a bad label
+// fails here loudly instead of silently failing the gate.
+const wordCount = LABEL.trim().split(/\s+/).length;
+if (LABEL.length < 1 || LABEL.length > 180) {
+  throw new Error(`label must be 1-180 characters, got ${LABEL.length}`);
+}
+if (wordCount > 25) {
+  throw new Error(`label must be at most 25 words, got ${wordCount}`);
+}
+if (LABEL.includes("\n") || LABEL.includes("\r")) {
+  throw new Error("label must be a single line");
+}
+
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, LABEL + "\n", "utf8");
